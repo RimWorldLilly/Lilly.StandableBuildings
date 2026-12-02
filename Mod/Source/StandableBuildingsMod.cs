@@ -1,5 +1,4 @@
 using System;
-using HarmonyLib;
 using Verse;
 
 namespace Lilly.StandableBuildings
@@ -9,10 +8,6 @@ namespace Lilly.StandableBuildings
     {
         static StandableBuildingsMod()
         {
-            // Keep a Harmony owner ID for this mod. Defs are adjusted after they are loaded.
-            var harmony = new Harmony("Lilly.StandableBuildings");
-            harmony.PatchAll();
-
             int changed = 0;
             foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
             {
