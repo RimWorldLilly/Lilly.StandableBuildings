@@ -14,5 +14,9 @@ if errorlevel 1 (
     exit /b 1
 )
 
-dotnet build "Mod\Mod.csproj" --configuration Release --nologo /p:GameRoot="..\.." /p:HarmonyPath="..\..\..\..\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll"
+rem Resolve paths from this script's directory, not the project file's directory.
+for %%I in ("%~dp0..\..") do set "GAME_ROOT=%%~fI"
+for %%I in ("%~dp0..\..\..\..\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll") do set "HARMONY_PATH=%%~fI"
+
+dotnet build "Mod\Mod.csproj" --configuration Release --nologo /p:GameRoot="%GAME_ROOT%" /p:HarmonyPath="%HARMONY_PATH%"
 exit /b %ERRORLEVEL%
